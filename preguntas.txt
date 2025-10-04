@@ -1,0 +1,34 @@
+Interpretación de resultados.
+a. Describe brevemente de qué trata el dataset utilizado
+R//Es un catálogo masivo de películas/obras audiovisuales (≈ 1,297,969 filas, 24 columnas) con metadatos como: title, genres, release_date, 
+original_language, runtime, vote_average, vote_count, popularity, budget, revenue, países/compañías de producción, 
+idiomas hablados y palabras clave.
+
+b. ¿Qué información permite ver el resumen estadístico?
+R//El resumen estadístico muestra la distribución de variables numéricas clave (vote_average, vote_count, runtime, budget, revenue, 
+popularity), revelando que la mediana de vote_average y vote_count es 0 (muchas obras sin votos), y la presencia de outliers enormes: 
+ingresos máximos de 5,000,000,000, presupuesto máximo de 1,000,000,000, duraciones hasta 14,400 minutos y mínimos anómalos como 
+runtime = −28 o revenue = −12; esto evidencia alta dispersión y datos ruidosos en algunos campos.
+
+c. ¿Qué cambios o tendencias se detectan en la información del dataset?
+R//Se observan tendencias de “cola larga”: la mayoría de títulos acumulan pocos o nulos votos e ingresos, mientras unos pocos concentran 
+popularidad y taquilla; al convertir release_date a fecha se detectan años atípicos en el futuro (2055–2099), señal de errores de fecha, 
+y en general se confirma que coexisten grandes producciones con muchísimas obras de baja visibilidad.
+
+d. ¿Qué categorías sobresalen en la comparación y por qué crees que será?
+R//En categorías, sobresalen por frecuencia los géneros amplios como Drama (245,389), Documentary (183,135) y Comedy (150,319), 
+y el idioma English (295,578) domina sobre French (53,774) y Spanish (51,069); además, “short film” es la keyword más común (10,716), 
+lo que concuerda con duraciones típicas bajas (mediana de runtime ≈ 18 minutos), probablemente porque el conjunto integra gran volumen 
+de cortometrajes y contenido independiente.
+
+e. ¿Qué diferencias se observan entre los primeros y últimos registros?
+R//Los primeros registros (head) muestran blockbusters reconocidos como Inception, Interstellar, The Dark Knight, Avatar y The Avengers, 
+con altos votos, grandes presupuestos/ingresos, popularidad elevada y metadatos completos; los últimos (tail) corresponden a obras de 
+baja notoriedad, con 0 votos/ingresos, duraciones mínimas o nulas, campos faltantes y, a veces, sin fecha (NaT), reflejando la asimetría 
+entre títulos de gran impacto y el largo tail de producciones pequeñas.
+
+f. ¿Qué aportan las medidas estadísticas al análisis del dataset?
+R//Las medidas estadísticas aportan diagnóstico de forma y dispersión: la media frente a una mediana en 0 confirma distribuciones 
+altamente sesgadas por muchos ceros y pocos valores muy altos; la desviación estándar grande en revenue, budget y popularity 
+cuantifica esa variabilidad extrema; juntas orientan la limpieza (p. ej., filtrar ceros y fechas fuera de rango) y el análisis 
+segmentado por subgrupos (género, idioma, periodos) para extraer conclusiones más representativas del comportamiento real del conjunto.
